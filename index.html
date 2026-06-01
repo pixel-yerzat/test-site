@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Nova — современная платформа для вашей команды</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  /* ===== Базовые переменные ===== */
+  :root {
+    --accent: #4f46e5;
+    --accent-dark: #4338ca;
+    --accent-soft: #eef2ff;
+    --bg: #ffffff;
+    --bg-muted: #f8fafc;
+    --text: #0f172a;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --radius: 10px;
+    --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 8px 24px rgba(15, 23, 42, 0.05);
+    --container: 1140px;
+  }
+
+  /* ===== Сброс ===== */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  img, svg { display: block; max-width: 100%; }
+  a { text-decoration: none; color: inherit; }
+
+  .container {
+    width: 100%;
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ===== Кнопки ===== */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 22px;
+    border-radius: var(--radius);
+    font-size: 15px;
+    font-weight: 600;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: var(--accent-dark); }
+  .btn-ghost { background: #fff; color: var(--text); border-color: var(--border); }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ===== Navbar ===== */
+  .navbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  .navbar .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 72px;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .logo-mark {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 800;
+    font-size: 17px;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-muted);
+    transition: color 0.15s ease;
+  }
+  .nav-links a:hover { color: var(--text); }
+  .nav-cta { display: flex; align-items: center; gap: 12px; }
+
+  /* ===== Section common ===== */
+  section { padding: 96px 0; }
+  .section-head {
+    max-width: 640px;
+    margin: 0 auto 56px;
+    text-align: center;
+  }
+  .eyebrow {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin-bottom: 18px;
+  }
+  .section-head h2 {
+    font-size: 38px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  .section-head p {
+    margin-top: 16px;
+    font-size: 17px;
+    color: var(--text-muted);
+  }
+
+  /* ===== Hero ===== */
+  .hero { padding: 88px 0 96px; }
+  .hero .container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 64px;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-size: 52px;
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+  }
+  .hero p {
+    margin-top: 22px;
+    font-size: 18px;
+    color: var(--text-muted);
+    max-width: 480px;
+  }
+  .hero-actions {
+    margin-top: 34px;
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .hero-actions .btn { padding: 14px 26px; font-size: 16px; }
+
+  /* Простая иллюстрация (макет дашборда из базовых фигур) */
+  .hero-art {
+    background: var(--bg-muted);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: var(--shadow);
+  }
+  .art-toolbar { display: flex; gap: 7px; margin-bottom: 18px; }
+  .art-dot { width: 11px; height: 11px; border-radius: 50%; background: var(--border); }
+  .art-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .art-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+  }
+  .art-card.wide { grid-column: 1 / -1; }
+  .art-line { height: 9px; border-radius: 999px; background: var(--border); }
+  .art-line.short { width: 45%; }
+  .art-line.accent { background: var(--accent); width: 60%; }
+  .art-line + .art-line { margin-top: 9px; }
+  .art-bars { display: flex; align-items: flex-end; gap: 10px; height: 88px; margin-top: 12px; }
+  .art-bar { flex: 1; border-radius: 6px 6px 0 0; background: var(--accent-soft); }
+  .art-bar:nth-child(2) { background: #c7d2fe; }
+  .art-bar:nth-child(3) { background: var(--accent); }
+  .art-bar:nth-child(4) { background: #c7d2fe; }
+
+  /* ===== Cards (Features + Services общая основа) ===== */
+  .grid {
+    display: grid;
+    gap: 24px;
+  }
+  .grid-3 { grid-template-columns: repeat(3, 1fr); }
+  .grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+  .card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px 28px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+  }
+  .card:hover {
+    border-color: #c7d2fe;
+    box-shadow: var(--shadow);
+    transform: translateY(-3px);
+  }
+  .card-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius);
+    background: var(--accent-soft);
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+  .card h3 { font-size: 19px; font-weight: 700; letter-spacing: -0.01em; }
+  .card p { margin-top: 10px; font-size: 15px; color: var(--text-muted); }
+
+  /* Services карточки чуть компактнее */
+  .services { background: var(--bg-muted); }
+  .service-tag {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+  .service-card h3 { font-size: 17px; }
+
+  /* ===== FAQ ===== */
+  .faq .container { max-width: 760px; }
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .faq-item {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .faq-question {
+    width: 100%;
+    background: none;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+    padding: 22px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .faq-icon {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    position: relative;
+    transition: transform 0.2s ease;
+  }
+  .faq-icon::before,
+  .faq-icon::after {
+    content: '';
+    position: absolute;
+    background: var(--accent);
+    border-radius: 2px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .faq-icon::before { width: 14px; height: 2px; }
+  .faq-icon::after { width: 2px; height: 14px; transition: opacity 0.2s ease; }
+  .faq-item.open .faq-icon::after { opacity: 0; }
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.25s ease;
+  }
+  .faq-answer p {
+    padding: 0 24px 22px;
+    color: var(--text-muted);
+    font-size: 15px;
+  }
+
+  /* ===== Footer ===== */
+  .footer {
+    background: var(--text);
+    color: #cbd5e1;
+    padding: 64px 0 32px;
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 40px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .footer .logo { color: #fff; margin-bottom: 14px; }
+  .footer-about { font-size: 14px; color: #94a3b8; max-width: 260px; }
+  .footer-col h4 {
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 11px; }
+  .footer-col a { font-size: 14px; color: #94a3b8; transition: color 0.15s ease; }
+  .footer-col a:hover { color: #fff; }
+  .footer-bottom {
+    padding-top: 28px;
+    text-align: center;
+    font-size: 13px;
+    color: #64748b;
+  }
+
+  /* ===== Адаптив: планшет ===== */
+  @media (max-width: 900px) {
+    section { padding: 72px 0; }
+    .hero { padding: 56px 0 72px; }
+    .hero .container { grid-template-columns: 1fr; gap: 48px; }
+    .hero h1 { font-size: 42px; }
+    .nav-links { display: none; }
+    .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; }
+    .section-head h2 { font-size: 32px; }
+  }
+
+  /* ===== Адаптив: мобильный ===== */
+  @media (max-width: 560px) {
+    .container { padding: 0 18px; }
+    .hero h1 { font-size: 34px; }
+    .hero p { font-size: 16px; }
+    .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .hero-actions .btn { flex: 1; }
+    .nav-cta .btn-ghost { display: none; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- ===== Navbar ===== -->
+  <header class="navbar">
+    <div class="container">
+      <a href="#" class="logo">
+        <span class="logo-mark">N</span>
+        Nova
+      </a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#hero">Главная</a></li>
+          <li><a href="#about">О нас</a></li>
+          <li><a href="#services">Услуги</a></li>
+          <li><a href="#footer">Контакты</a></li>
+        </ul>
+      </nav>
+      <div class="nav-cta">
+        <a href="#" class="btn btn-ghost">Войти</a>
+        <a href="#" class="btn btn-primary">Начать</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== Hero ===== -->
+  <section class="hero" id="hero">
+    <div class="container">
+      <div class="hero-text">
+        <span class="hero-badge">✦ Новая версия 2.0 уже доступна</span>
+        <h1>Управляйте командой<br />проще и быстрее</h1>
+        <p>Nova объединяет задачи, аналитику и общение в одном понятном рабочем пространстве. Запуститесь за минуты — без сложных настроек.</p>
+        <div class="hero-actions">
+          <a href="#" class="btn btn-primary">Начать бесплатно</a>
+          <a href="#about" class="btn btn-ghost">Узнать больше</a>
+        </div>
+      </div>
+
+      <!-- Простая иллюстрация из базовых фигур -->
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-toolbar">
+          <span class="art-dot"></span>
+          <span class="art-dot"></span>
+          <span class="art-dot"></span>
+        </div>
+        <div class="art-grid">
+          <div class="art-card wide">
+            <div class="art-line accent"></div>
+            <div class="art-bars">
+              <div class="art-bar" style="height: 55%"></div>
+              <div class="art-bar" style="height: 80%"></div>
+              <div class="art-bar" style="height: 100%"></div>
+              <div class="art-bar" style="height: 65%"></div>
+            </div>
+          </div>
+          <div class="art-card">
+            <div class="art-line"></div>
+            <div class="art-line short"></div>
+          </div>
+          <div class="art-card">
+            <div class="art-line"></div>
+            <div class="art-line short"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Features ===== -->
+  <section class="features" id="about">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Преимущества</span>
+        <h2>Всё, что нужно вашей команде</h2>
+        <p>Три причины, почему компании выбирают Nova для ежедневной работы.</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <div class="card-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polyline></svg>
+          </div>
+          <h3>Высокая скорость</h3>
+          <p>Интерфейс загружается мгновенно, а все действия выполняются без задержек и лишних кликов.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+          </div>
+          <h3>Надёжная защита</h3>
+          <p>Данные шифруются и хранятся на защищённых серверах с ежедневным резервным копированием.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+          </div>
+          <h3>Удобно для команд</h3>
+          <p>Приглашайте коллег, распределяйте роли и работайте над задачами вместе в реальном времени.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Services ===== -->
+  <section class="services" id="services">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Услуги</span>
+        <h2>Решения для каждой задачи</h2>
+        <p>Выберите то, что нужно именно вашему бизнесу — и масштабируйте по мере роста.</p>
+      </div>
+      <div class="grid grid-4">
+        <article class="card service-card">
+          <span class="service-tag">01</span>
+          <h3>Управление задачами</h3>
+          <p>Доски, списки и сроки в одном месте.</p>
+        </article>
+        <article class="card service-card">
+          <span class="service-tag">02</span>
+          <h3>Аналитика</h3>
+          <p>Наглядные отчёты по прогрессу команды.</p>
+        </article>
+        <article class="card service-card">
+          <span class="service-tag">03</span>
+          <h3>Интеграции</h3>
+          <p>Подключите любимые сервисы за пару кликов.</p>
+        </article>
+        <article class="card service-card">
+          <span class="service-tag">04</span>
+          <h3>Поддержка 24/7</h3>
+          <p>Помогаем в любое время по любому вопросу.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="faq">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Вопросы</span>
+        <h2>Частые вопросы</h2>
+        <p>Не нашли ответ? Напишите нам — мы поможем.</p>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-question">Можно ли попробовать Nova бесплатно?<span class="faq-icon"></span></button>
+          <div class="faq-answer"><p>Да. Доступен бесплатный тариф без ограничений по времени, а также 14 дней пробного доступа ко всем функциям Pro.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Нужно ли устанавливать приложение?<span class="faq-icon"></span></button>
+          <div class="faq-answer"><p>Нет, Nova работает прямо в браузере. Также есть приложения для iOS и Android, если вам удобнее работать с телефона.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Как защищены мои данные?<span class="faq-icon"></span></button>
+          <div class="faq-answer"><p>Мы используем шифрование при передаче и хранении данных, а резервные копии создаются автоматически каждый день.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Могу ли я отменить подписку в любой момент?<span class="faq-icon"></span></button>
+          <div class="faq-answer"><p>Конечно. Подписку можно отменить в один клик в настройках — без скрытых условий и комиссий.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer" id="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a href="#" class="logo">
+            <span class="logo-mark">N</span>
+            Nova
+          </a>
+          <p class="footer-about">Современная платформа для управления командой и проектами. Просто, быстро, надёжно.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Продукт</h4>
+          <ul>
+            <li><a href="#">Возможности</a></li>
+            <li><a href="#">Тарифы</a></li>
+            <li><a href="#">Интеграции</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Компания</h4>
+          <ul>
+            <li><a href="#about">О нас</a></li>
+            <li><a href="#">Блог</a></li>
+            <li><a href="#">Карьера</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Контакты</h4>
+          <ul>
+            <li><a href="/cdn-cgi/l/email-protection#a8c0cdc4c4c7e8c6c7dec986dadd"><span class="__cf_email__" data-cfemail="bcd4d9d0d0d3fcd2d3cadd92cec9">[email&#160;protected]</span></a></li>
+            <li><a href="tel:+78001234567">+7 800 123-45-67</a></li>
+            <li><a href="#">Москва, Россия</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2026 Nova. Все права защищены.
+      </div>
+    </div>
+  </footer>
+
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    // Аккордеон FAQ — простой и понятный для студента
+    const items = document.querySelectorAll('.faq-item');
+    items.forEach(function (item) {
+      const question = item.querySelector('.faq-question');
+      const answer = item.querySelector('.faq-answer');
+      question.addEventListener('click', function () {
+        const isOpen = item.classList.contains('open');
+        // закрываем все
+        items.forEach(function (other) {
+          other.classList.remove('open');
+          other.querySelector('.faq-answer').style.maxHeight = null;
+        });
+        // открываем текущий, если он был закрыт
+        if (!isOpen) {
+          item.classList.add('open');
+          answer.style.maxHeight = answer.scrollHeight + 'px';
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
